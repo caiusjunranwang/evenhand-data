@@ -173,4 +173,4 @@ Note on the heading: the heading and opening lines of this README describe the p
 
 This section was appended after publication. Nothing above it was changed.
 
-11. When we bought the test unit on 1 November 2026, its Amazon UK listing carried the "#1 Best Seller" badge for Card Shufflers; we noted this that day but did not keep a screenshot of the badge. By 24 November 2026 the same listing ranked 2 in Card Shufflers (archived copy: https://web.archive.org/web/20261124121956/https://www.amazon.co.uk/dp/B08FR39RKM).
+12. When we bought the test unit on 1 November 2026, its Amazon UK listing carried the "#1 Best Seller" badge for Card Shufflers; we noted this that day but did not keep a screenshot of the badge. By 24 November 2026 the same listing ranked 2 in Card Shufflers (archived copy: https://web.archive.org/web/20261124121956/https://www.amazon.co.uk/dp/B08FR39RKM).
