@@ -1,0 +1,159 @@
+{
+  "all_agree": true,
+  "z_threshold": 3.0,
+  "seed_base": 119261124,
+  "checks": {
+    "exact_distribution": {
+      "counts_identical_to_dp": true,
+      "mean": 26.999999999999996,
+      "sd": 3.639406959776266,
+      "mean_closed_form_2ab_over_n": 27.0,
+      "range99": [
+        18,
+        36
+      ],
+      "p_outside": 0.008477397178865849,
+      "agree": true
+    },
+    "rule1_sort_keys": {
+      "alt_mean": 27.03408,
+      "main_mean": 26.98923,
+      "z_mean": 2.755204182075278,
+      "alt_sd": 3.656333168807571,
+      "main_sd": 3.6234631641501505,
+      "alt_outside": 0.00857,
+      "main_outside": 0.00836,
+      "z_outside": 0.5125506530952278,
+      "agree": true
+    },
+    "rule1_sort_keys_1M_vs_exact": {
+      "n": 1000000,
+      "mean": 26.995445,
+      "z_mean_vs_exact": -1.2515775373139049,
+      "outside": 0.008429,
+      "exact_outside": 0.008477397178865849,
+      "gof_chi2": 25.258332281445668,
+      "gof_dof": 28,
+      "gof_p": 0.6137411630684502,
+      "agree": true
+    },
+    "rule3_switch_block_by_type": {
+      "alt_mean": 26.23558,
+      "main_mean": 26.22863,
+      "z_mean": 0.416755364372924,
+      "alt_sd": 3.7310321989514774,
+      "main_sd": 3.726901826057699,
+      "alt_outside": 0.01294,
+      "main_outside": 0.01262,
+      "z_outside": 0.6370339541638987,
+      "agree": true
+    },
+    "rule3_retry_block_by_type": {
+      "alt_mean": 27.0086,
+      "main_mean": 27.00202,
+      "z_mean": 0.4044210703150972,
+      "alt_sd": 3.6335819887792122,
+      "main_sd": 3.6426540611051843,
+      "alt_outside": 0.00835,
+      "main_outside": 0.00853,
+      "z_outside": -0.4399737686985094,
+      "agree": true
+    },
+    "rule3_switch_alternate_by_type": {
+      "alt_mean": 27.02042,
+      "main_mean": 27.01951,
+      "z_mean": 0.055976955048974986,
+      "alt_sd": 3.6180124272505254,
+      "main_sd": 3.652120307400538,
+      "alt_outside": 0.00801,
+      "main_outside": 0.00853,
+      "z_outside": -1.2839226652160964,
+      "agree": true
+    },
+    "rule3_retry_alternate_by_type": {
+      "alt_mean": 26.99952,
+      "main_mean": 26.98955,
+      "z_mean": 0.6132230061147255,
+      "alt_sd": 3.640578567717373,
+      "main_sd": 3.6303736162585163,
+      "alt_outside": 0.0084,
+      "main_outside": 0.00854,
+      "z_outside": -0.34160042571037064,
+      "agree": true
+    },
+    "small_slot_draw_vs_exact": {
+      "exact_min_prob": 0.041666666666666664,
+      "exact_max_prob": 0.041666666666666664,
+      "exact_sum": 1.0,
+      "chi2_sim_vs_exact": 17.2738,
+      "p": 0.7956028958464545,
+      "agree": true
+    },
+    "small_jam_switch_block_vs_exact": {
+      "exact_min_prob": 0.022685185185185183,
+      "exact_max_prob": 0.06889978213507623,
+      "exact_sum": 0.9999999999999999,
+      "chi2_sim_vs_exact": 38.16033246256862,
+      "p": 0.024480967646541184,
+      "agree": true
+    },
+    "small_jam_retry_block_vs_exact": {
+      "exact_min_prob": 0.041666666666666664,
+      "exact_max_prob": 0.041666666666666664,
+      "exact_sum": 1.0,
+      "chi2_sim_vs_exact": 17.9224,
+      "p": 0.7616848355244225,
+      "agree": true
+    },
+    "small_jam_switch_alternate_vs_exact": {
+      "exact_min_prob": 0.022685185185185183,
+      "exact_max_prob": 0.06889978213507623,
+      "exact_sum": 0.9999999999999997,
+      "chi2_sim_vs_exact": 17.655805078772282,
+      "p": 0.775882329307444,
+      "agree": true
+    },
+    "small_jam_retry_alternate_vs_exact": {
+      "exact_min_prob": 0.041666666666666664,
+      "exact_max_prob": 0.041666666666666664,
+      "exact_sum": 1.0,
+      "chi2_sim_vs_exact": 32.988,
+      "p": 0.08127594323660703,
+      "agree": true
+    },
+    "zonjie_from_xlsx": {
+      "ids": [
+        "1-2",
+        "1-3",
+        "1-4",
+        "1-5",
+        "1-6",
+        "1-8",
+        "1-9",
+        "1-10",
+        "1-12",
+        "1-14",
+        "1-15",
+        "1-16",
+        "1-17",
+        "1-22",
+        "1-24",
+        "2-1",
+        "2-2",
+        "2-4",
+        "2-8",
+        "2-9"
+      ],
+      "n": 20,
+      "mean": 37.55,
+      "sd": 9.55579185074355,
+      "outside": 14,
+      "agree": true
+    },
+    "readme_sentences": {
+      "n": 7,
+      "missing": [],
+      "agree": true
+    }
+  }
+}

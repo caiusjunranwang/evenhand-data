@@ -1,0 +1,58 @@
+{
+  "files": {
+    "batch1": "待洗数据_原件副本_1102_2356.xlsx",
+    "batch2": "待洗数据2_原件副本_1102_2356.xlsx"
+  },
+  "recorded_attempts": 35,
+  "note_batch2_row10": "备注写'超过 10 次连续直接失败'：记为 1 行；真实尝试次数 ≥ 10，未逐次记录",
+  "by_category": {
+    "成功": 11,
+    "成功但尾部同侧≥4": 14,
+    "整次失败": 9,
+    "人工辅助": 1
+  },
+  "full_failures_batch1": 4,
+  "full_failures_batch2": 5,
+  "excluded": {
+    "1-1": [
+      "a"
+    ],
+    "1-11": [
+      "a"
+    ],
+    "1-19": [
+      "b"
+    ],
+    "1-21": [
+      "a"
+    ],
+    "1-23": [
+      "a"
+    ],
+    "2-11": [
+      "d"
+    ]
+  },
+  "valid_n": 20,
+  "switch_mean": 37.55,
+  "switch_sd": 9.56,
+  "switch_min": 13,
+  "switch_max": 50,
+  "switch_mean_boot95": [
+    33.2,
+    41.4
+  ],
+  "random_mean": 26.98,
+  "random_sd": 3.66,
+  "random_max": 43,
+  "valid_over_random_max": 6,
+  "random_P_tail_ge4": 0.11,
+  "random_99_range": [
+    18,
+    36
+  ],
+  "valid_outside_random_99": 14,
+  "valid_above_random_99": 13,
+  "valid_below_random_99": 1,
+  "machine_end_state": "第 2 批末行：'一侧无法正常，绝无修复可能'；第 10 行：牌轻微弯曲后连续 ≥ 10 次失败，有异味和异响；第 11 行为大修后人工辅助"
+}

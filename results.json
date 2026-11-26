@@ -1,0 +1,941 @@
+{
+  "description": "Evenhand slot-draw rule simulation and ZONJIE bench-test recomputation",
+  "metric": "number of adjacent pairs in the output that come from different starting piles (27 + 27); in the simulation pile = colour, on the bench pile = card orientation",
+  "parameters": {
+    "n_cards": 54,
+    "pile_size": 27,
+    "n_decks": 100000,
+    "small_deck_cards": 4,
+    "small_deck_deals": 240000,
+    "jam_probability_on_jam_prone_slot": 0.3,
+    "jam_layout_block": "slots 27-53 (the slots holding the second pile) jam-prone, slots 0-26 never jam",
+    "jam_layout_alternate": "odd-numbered slots jam-prone, even-numbered slots never jam",
+    "small_deck_jam_layout_block": "slots 2-3 jam-prone",
+    "small_deck_jam_layout_alternate": "slots 1 and 3 jam-prone",
+    "loading": "slot i holds card i; cards 0-26 are pile A (red), 27-53 pile B (black)",
+    "jam_switch_rule": "after a jam, draw uniformly among the other full slots; retry same slot only if it is the last one",
+    "jam_retry_rule": "after a jam, retry the same slot until it releases",
+    "rng": "Python random.Random (Mersenne Twister), one seed per run",
+    "master_seed": 20261124,
+    "seeds": {
+      "rule1_slot_draw": 20261125,
+      "rule2_uniform_shuffle": 20261126,
+      "rule3_jam_switch_block": 20261127,
+      "rule3_jam_retry_block": 20261128,
+      "rule3_jam_switch_alternate": 20261129,
+      "rule3_jam_retry_alternate": 20261130,
+      "small_slot_draw": 20261135,
+      "small_jam_switch_block": 20261136,
+      "small_jam_retry_block": 20261137,
+      "small_jam_switch_alternate": 20261138,
+      "small_jam_retry_alternate": 20261139
+    },
+    "scipy_available": true,
+    "chi2_bins": [
+      [
+        0,
+        13
+      ],
+      [
+        14,
+        14
+      ],
+      [
+        15,
+        15
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        17,
+        17
+      ],
+      [
+        18,
+        18
+      ],
+      [
+        19,
+        19
+      ],
+      [
+        20,
+        20
+      ],
+      [
+        21,
+        21
+      ],
+      [
+        22,
+        22
+      ],
+      [
+        23,
+        23
+      ],
+      [
+        24,
+        24
+      ],
+      [
+        25,
+        25
+      ],
+      [
+        26,
+        26
+      ],
+      [
+        27,
+        27
+      ],
+      [
+        28,
+        28
+      ],
+      [
+        29,
+        29
+      ],
+      [
+        30,
+        30
+      ],
+      [
+        31,
+        31
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        33,
+        33
+      ],
+      [
+        34,
+        34
+      ],
+      [
+        35,
+        35
+      ],
+      [
+        36,
+        36
+      ],
+      [
+        37,
+        37
+      ],
+      [
+        38,
+        38
+      ],
+      [
+        39,
+        39
+      ],
+      [
+        40,
+        40
+      ],
+      [
+        41,
+        53
+      ]
+    ]
+  },
+  "exact_uniform": {
+    "mean": 26.999999999999996,
+    "sd": 3.639406959776266,
+    "range99": [
+      18,
+      36
+    ],
+    "p_below": 0.004238698589432924,
+    "p_above": 0.004238698589432924,
+    "p_outside": 0.008477397178865849,
+    "p_inside": 0.9915226028211341,
+    "range_matches_18_36": true,
+    "counts": [
+      "0",
+      "2",
+      "52",
+      "1352",
+      "16900",
+      "211250",
+      "1690000",
+      "13520000",
+      "77740000",
+      "447005000",
+      "1966822000",
+      "8654016800",
+      "30289058800",
+      "106011705800",
+      "302890588000",
+      "865401680000",
+      "2055328990000",
+      "4881406351250",
+      "9762812702500",
+      "19525625405000",
+      "33193563188500",
+      "56429057420450",
+      "82078628975200",
+      "119387096691200",
+      "149233870864000",
+      "186542338580000",
+      "200891749240000",
+      "216344960720000",
+      "200891749240000",
+      "186542338580000",
+      "149233870864000",
+      "119387096691200",
+      "82078628975200",
+      "56429057420450",
+      "33193563188500",
+      "19525625405000",
+      "9762812702500",
+      "4881406351250",
+      "2055328990000",
+      "865401680000",
+      "302890588000",
+      "106011705800",
+      "30289058800",
+      "8654016800",
+      "1966822000",
+      "447005000",
+      "77740000",
+      "13520000",
+      "1690000",
+      "211250",
+      "16900",
+      "1352",
+      "52",
+      "2"
+    ],
+    "total_orderings": "1946939425648112",
+    "definition": "lo = smallest k with P(X<=k) >= 0.005, hi = smallest k with P(X<=k) >= 0.995"
+  },
+  "simulations": {
+    "rule1_slot_draw": {
+      "n_decks": 100000,
+      "mean": 26.98923,
+      "sd": 3.6234631641501505,
+      "se_mean": 0.01145839661643505,
+      "outside_range_count": 836,
+      "outside_range_fraction": 0.00836,
+      "outside_range_se": 0.0002879255181466206,
+      "below_range_count": 415,
+      "above_range_count": 421,
+      "min": 9,
+      "max": 42,
+      "seed": 20261125,
+      "gof_vs_exact_uniform": {
+        "chi2": 25.149724836568883,
+        "dof": 28,
+        "p": 0.6196742304837244
+      },
+      "first_card_from_pile_B_fraction": 0.4971,
+      "mean_position_of_pile_B_cards": 26.504477407407407
+    },
+    "rule2_uniform_shuffle": {
+      "n_decks": 100000,
+      "mean": 26.99499,
+      "sd": 3.6505065623666013,
+      "se_mean": 0.011543915350469969,
+      "outside_range_count": 885,
+      "outside_range_fraction": 0.00885,
+      "outside_range_se": 0.0002961701791200458,
+      "below_range_count": 446,
+      "above_range_count": 439,
+      "min": 11,
+      "max": 41,
+      "seed": 20261126,
+      "gof_vs_exact_uniform": {
+        "chi2": 23.38573309108539,
+        "dof": 28,
+        "p": 0.7135027332994538
+      },
+      "first_card_from_pile_B_fraction": 0.50189,
+      "mean_position_of_pile_B_cards": 26.505543333333332
+    },
+    "rule3_jam_switch_block": {
+      "n_decks": 100000,
+      "mean": 26.22863,
+      "sd": 3.726901826057699,
+      "se_mean": 0.011785498386182999,
+      "outside_range_count": 1262,
+      "outside_range_fraction": 0.01262,
+      "outside_range_se": 0.00035299767138042144,
+      "below_range_count": 992,
+      "above_range_count": 270,
+      "min": 11,
+      "max": 43,
+      "seed": 20261127,
+      "gof_vs_exact_uniform": {
+        "chi2": 6611.9579767964005,
+        "dof": 28,
+        "p": 0.0
+      },
+      "first_card_from_pile_B_fraction": 0.41,
+      "mean_position_of_pile_B_cards": 28.949777407407407
+    },
+    "rule3_jam_retry_block": {
+      "n_decks": 100000,
+      "mean": 27.00202,
+      "sd": 3.6426540611051843,
+      "se_mean": 0.011519083561154546,
+      "outside_range_count": 853,
+      "outside_range_fraction": 0.00853,
+      "outside_range_se": 0.00029081332672351864,
+      "below_range_count": 446,
+      "above_range_count": 407,
+      "min": 12,
+      "max": 43,
+      "seed": 20261128,
+      "gof_vs_exact_uniform": {
+        "chi2": 34.91547117614851,
+        "dof": 28,
+        "p": 0.1723412917153503
+      },
+      "first_card_from_pile_B_fraction": 0.50385,
+      "mean_position_of_pile_B_cards": 26.497563333333332
+    },
+    "rule3_jam_switch_alternate": {
+      "n_decks": 100000,
+      "mean": 27.01951,
+      "sd": 3.652120307400538,
+      "se_mean": 0.011549018460339995,
+      "outside_range_count": 853,
+      "outside_range_fraction": 0.00853,
+      "outside_range_se": 0.00029081332672351864,
+      "below_range_count": 396,
+      "above_range_count": 457,
+      "min": 13,
+      "max": 42,
+      "seed": 20261129,
+      "gof_vs_exact_uniform": {
+        "chi2": 32.55149307602554,
+        "dof": 28,
+        "p": 0.252652156075106
+      },
+      "first_card_from_pile_B_fraction": 0.49744,
+      "mean_position_of_pile_B_cards": 26.58130037037037
+    },
+    "rule3_jam_retry_alternate": {
+      "n_decks": 100000,
+      "mean": 26.98955,
+      "sd": 3.6303736162585163,
+      "se_mean": 0.011480249384758997,
+      "outside_range_count": 854,
+      "outside_range_fraction": 0.00854,
+      "outside_range_se": 0.0002909822743742306,
+      "below_range_count": 413,
+      "above_range_count": 441,
+      "min": 10,
+      "max": 43,
+      "seed": 20261130,
+      "gof_vs_exact_uniform": {
+        "chi2": 28.335102718653992,
+        "dof": 28,
+        "p": 0.4468002116003883
+      },
+      "first_card_from_pile_B_fraction": 0.50242,
+      "mean_position_of_pile_B_cards": 26.509934814814816
+    }
+  },
+  "rule1_vs_rule2": {
+    "chi2_homogeneity": 29.71709735898658,
+    "dof": 28,
+    "p_chi2": 0.37686723206793676,
+    "mean_difference": -0.005760000000002208,
+    "mean_difference_z": -0.3541302210988532,
+    "ks_statistic": 0.003669999999999951,
+    "p_ks": 0.5097793476142951,
+    "ks_note": "KS p-value is conservative for discrete data with ties"
+  },
+  "small_deck": {
+    "small_slot_draw": {
+      "n_cards": 4,
+      "n_decks": 240000,
+      "expected_per_order": 10000.0,
+      "counts": {
+        "0123": 9799,
+        "0132": 9997,
+        "0213": 9997,
+        "0231": 9972,
+        "0312": 10025,
+        "0321": 9965,
+        "1023": 10049,
+        "1032": 10091,
+        "1203": 10068,
+        "1230": 10139,
+        "1302": 10007,
+        "1320": 9852,
+        "2013": 9952,
+        "2031": 10039,
+        "2103": 10005,
+        "2130": 10049,
+        "2301": 10027,
+        "2310": 9902,
+        "3012": 9979,
+        "3021": 9906,
+        "3102": 9959,
+        "3120": 10073,
+        "3201": 10195,
+        "3210": 9953
+      },
+      "min_count": 9799,
+      "max_count": 10195,
+      "chi2": 17.2738,
+      "dof": 23,
+      "p": 0.7956028958464545,
+      "seed": 20261135
+    },
+    "small_jam_switch_block": {
+      "n_cards": 4,
+      "n_decks": 240000,
+      "expected_per_order": 10000.0,
+      "counts": {
+        "0123": 16678,
+        "0132": 16609,
+        "0213": 12903,
+        "0231": 7174,
+        "0312": 13051,
+        "0321": 6860,
+        "1023": 16421,
+        "1032": 16747,
+        "1203": 13003,
+        "1230": 6921,
+        "1302": 13411,
+        "1320": 6946,
+        "2013": 11562,
+        "2031": 6288,
+        "2103": 11664,
+        "2130": 6217,
+        "2301": 5410,
+        "2310": 5456,
+        "3012": 11560,
+        "3021": 6149,
+        "3102": 11872,
+        "3120": 6331,
+        "3201": 5361,
+        "3210": 5406
+      },
+      "min_count": 5361,
+      "max_count": 16747,
+      "chi2": 40193.75,
+      "dof": 23,
+      "p": 0.0,
+      "seed": 20261136
+    },
+    "small_jam_retry_block": {
+      "n_cards": 4,
+      "n_decks": 240000,
+      "expected_per_order": 10000.0,
+      "counts": {
+        "0123": 10065,
+        "0132": 10029,
+        "0213": 9903,
+        "0231": 10076,
+        "0312": 10080,
+        "0321": 9842,
+        "1023": 10152,
+        "1032": 9998,
+        "1203": 10133,
+        "1230": 10077,
+        "1302": 10028,
+        "1320": 9976,
+        "2013": 9971,
+        "2031": 9940,
+        "2103": 9950,
+        "2130": 9941,
+        "2301": 9953,
+        "2310": 9824,
+        "3012": 9987,
+        "3021": 9894,
+        "3102": 10079,
+        "3120": 10125,
+        "3201": 10023,
+        "3210": 9954
+      },
+      "min_count": 9824,
+      "max_count": 10152,
+      "chi2": 17.9224,
+      "dof": 23,
+      "p": 0.7616848355244225,
+      "seed": 20261137
+    },
+    "small_jam_switch_alternate": {
+      "n_cards": 4,
+      "n_decks": 240000,
+      "expected_per_order": 10000.0,
+      "counts": {
+        "0123": 13093,
+        "0132": 7119,
+        "0213": 16631,
+        "0231": 16511,
+        "0312": 7105,
+        "0321": 12986,
+        "1023": 11548,
+        "1032": 6192,
+        "1203": 11591,
+        "1230": 6239,
+        "1302": 5455,
+        "1320": 5397,
+        "2013": 16865,
+        "2031": 16426,
+        "2103": 13249,
+        "2130": 7004,
+        "2301": 12971,
+        "2310": 7117,
+        "3012": 6216,
+        "3021": 11558,
+        "3102": 5458,
+        "3120": 5372,
+        "3201": 11651,
+        "3210": 6246
+      },
+      "min_count": 5372,
+      "max_count": 16865,
+      "chi2": 39765.024999999994,
+      "dof": 23,
+      "p": 0.0,
+      "seed": 20261138
+    },
+    "small_jam_retry_alternate": {
+      "n_cards": 4,
+      "n_decks": 240000,
+      "expected_per_order": 10000.0,
+      "counts": {
+        "0123": 9859,
+        "0132": 10015,
+        "0213": 9883,
+        "0231": 9977,
+        "0312": 10212,
+        "0321": 9783,
+        "1023": 9975,
+        "1032": 9970,
+        "1203": 9990,
+        "1230": 10161,
+        "1302": 10178,
+        "1320": 10094,
+        "2013": 9794,
+        "2031": 9936,
+        "2103": 9836,
+        "2130": 10089,
+        "2301": 10028,
+        "2310": 10176,
+        "3012": 10097,
+        "3021": 9943,
+        "3102": 10035,
+        "3120": 9970,
+        "3201": 10061,
+        "3210": 9938
+      },
+      "min_count": 9783,
+      "max_count": 10212,
+      "chi2": 32.988,
+      "dof": 23,
+      "p": 0.08127594323660703,
+      "seed": 20261139
+    }
+  },
+  "zonjie_bench": {
+    "machine": "ZONJIE two-pile automatic card shuffler (Amazon UK ASIN B08FR39RKM), one unit",
+    "recorded_attempt_rows": 35,
+    "complete_failure_rows": 9,
+    "excluded": {
+      "1-1": [
+        "a"
+      ],
+      "1-11": [
+        "a"
+      ],
+      "1-19": [
+        "b"
+      ],
+      "1-21": [
+        "a"
+      ],
+      "1-23": [
+        "a"
+      ],
+      "2-11": [
+        "d"
+      ]
+    },
+    "analysed_n": 20,
+    "analysed_ids": [
+      "1-2",
+      "1-3",
+      "1-4",
+      "1-5",
+      "1-6",
+      "1-8",
+      "1-9",
+      "1-10",
+      "1-12",
+      "1-14",
+      "1-15",
+      "1-16",
+      "1-17",
+      "1-22",
+      "1-24",
+      "2-1",
+      "2-2",
+      "2-4",
+      "2-8",
+      "2-9"
+    ],
+    "switches": [
+      47,
+      39,
+      50,
+      37,
+      45,
+      36,
+      48,
+      39,
+      33,
+      42,
+      23,
+      43,
+      45,
+      41,
+      39,
+      35,
+      31,
+      21,
+      13,
+      44
+    ],
+    "mean": 37.55,
+    "sd": 9.55579185074355,
+    "min": 13,
+    "max": 50,
+    "outside_range_count": 14,
+    "above_range_count": 13,
+    "below_range_count": 1,
+    "p_at_least_this_many_outside_if_uniform": 3.658993265063831e-25,
+    "rows": [
+      {
+        "id": "1-1",
+        "category": "excluded",
+        "rules_hit": [
+          "a"
+        ],
+        "n_cards": 54,
+        "n_pile1": 29,
+        "switches": 48
+      },
+      {
+        "id": "1-2",
+        "category": "analysed",
+        "rules_hit": [],
+        "n_cards": 54,
+        "n_pile1": 27,
+        "switches": 47
+      },
+      {
+        "id": "1-3",
+        "category": "analysed",
+        "rules_hit": [],
+        "n_cards": 54,
+        "n_pile1": 27,
+        "switches": 39
+      },
+      {
+        "id": "1-4",
+        "category": "analysed",
+        "rules_hit": [],
+        "n_cards": 54,
+        "n_pile1": 27,
+        "switches": 50
+      },
+      {
+        "id": "1-5",
+        "category": "analysed",
+        "rules_hit": [],
+        "n_cards": 54,
+        "n_pile1": 27,
+        "switches": 37
+      },
+      {
+        "id": "1-6",
+        "category": "analysed",
+        "rules_hit": [],
+        "n_cards": 54,
+        "n_pile1": 27,
+        "switches": 45
+      },
+      {
+        "id": "1-7",
+        "category": "complete_failure",
+        "rules_hit": [],
+        "n_cards": 0,
+        "n_pile1": 0,
+        "switches": null
+      },
+      {
+        "id": "1-8",
+        "category": "analysed",
+        "rules_hit": [],
+        "n_cards": 54,
+        "n_pile1": 27,
+        "switches": 36
+      },
+      {
+        "id": "1-9",
+        "category": "analysed",
+        "rules_hit": [],
+        "n_cards": 54,
+        "n_pile1": 27,
+        "switches": 48
+      },
+      {
+        "id": "1-10",
+        "category": "analysed",
+        "rules_hit": [],
+        "n_cards": 54,
+        "n_pile1": 27,
+        "switches": 39
+      },
+      {
+        "id": "1-11",
+        "category": "excluded",
+        "rules_hit": [
+          "a"
+        ],
+        "n_cards": 54,
+        "n_pile1": 26,
+        "switches": 42
+      },
+      {
+        "id": "1-12",
+        "category": "analysed",
+        "rules_hit": [],
+        "n_cards": 54,
+        "n_pile1": 27,
+        "switches": 33
+      },
+      {
+        "id": "1-13",
+        "category": "complete_failure",
+        "rules_hit": [],
+        "n_cards": 0,
+        "n_pile1": 0,
+        "switches": null
+      },
+      {
+        "id": "1-14",
+        "category": "analysed",
+        "rules_hit": [],
+        "n_cards": 54,
+        "n_pile1": 27,
+        "switches": 42
+      },
+      {
+        "id": "1-15",
+        "category": "analysed",
+        "rules_hit": [],
+        "n_cards": 54,
+        "n_pile1": 27,
+        "switches": 23
+      },
+      {
+        "id": "1-16",
+        "category": "analysed",
+        "rules_hit": [],
+        "n_cards": 54,
+        "n_pile1": 27,
+        "switches": 43
+      },
+      {
+        "id": "1-17",
+        "category": "analysed",
+        "rules_hit": [],
+        "n_cards": 54,
+        "n_pile1": 27,
+        "switches": 45
+      },
+      {
+        "id": "1-18",
+        "category": "complete_failure",
+        "rules_hit": [],
+        "n_cards": 0,
+        "n_pile1": 0,
+        "switches": null
+      },
+      {
+        "id": "1-19",
+        "category": "excluded",
+        "rules_hit": [
+          "b"
+        ],
+        "n_cards": 54,
+        "n_pile1": 27,
+        "switches": 36
+      },
+      {
+        "id": "1-20",
+        "category": "complete_failure",
+        "rules_hit": [],
+        "n_cards": 0,
+        "n_pile1": 0,
+        "switches": null
+      },
+      {
+        "id": "1-21",
+        "category": "excluded",
+        "rules_hit": [
+          "a"
+        ],
+        "n_cards": 54,
+        "n_pile1": 28,
+        "switches": 41
+      },
+      {
+        "id": "1-22",
+        "category": "analysed",
+        "rules_hit": [],
+        "n_cards": 54,
+        "n_pile1": 27,
+        "switches": 41
+      },
+      {
+        "id": "1-23",
+        "category": "excluded",
+        "rules_hit": [
+          "a"
+        ],
+        "n_cards": 54,
+        "n_pile1": 28,
+        "switches": 41
+      },
+      {
+        "id": "1-24",
+        "category": "analysed",
+        "rules_hit": [],
+        "n_cards": 54,
+        "n_pile1": 27,
+        "switches": 39
+      },
+      {
+        "id": "2-1",
+        "category": "analysed",
+        "rules_hit": [],
+        "n_cards": 54,
+        "n_pile1": 27,
+        "switches": 35
+      },
+      {
+        "id": "2-2",
+        "category": "analysed",
+        "rules_hit": [],
+        "n_cards": 54,
+        "n_pile1": 27,
+        "switches": 31
+      },
+      {
+        "id": "2-3",
+        "category": "complete_failure",
+        "rules_hit": [],
+        "n_cards": 0,
+        "n_pile1": 0,
+        "switches": null
+      },
+      {
+        "id": "2-4",
+        "category": "analysed",
+        "rules_hit": [],
+        "n_cards": 54,
+        "n_pile1": 27,
+        "switches": 21
+      },
+      {
+        "id": "2-5",
+        "category": "complete_failure",
+        "rules_hit": [],
+        "n_cards": 0,
+        "n_pile1": 0,
+        "switches": null
+      },
+      {
+        "id": "2-6",
+        "category": "complete_failure",
+        "rules_hit": [],
+        "n_cards": 0,
+        "n_pile1": 0,
+        "switches": null
+      },
+      {
+        "id": "2-7",
+        "category": "complete_failure",
+        "rules_hit": [],
+        "n_cards": 0,
+        "n_pile1": 0,
+        "switches": null
+      },
+      {
+        "id": "2-8",
+        "category": "analysed",
+        "rules_hit": [],
+        "n_cards": 54,
+        "n_pile1": 27,
+        "switches": 13
+      },
+      {
+        "id": "2-9",
+        "category": "analysed",
+        "rules_hit": [],
+        "n_cards": 54,
+        "n_pile1": 27,
+        "switches": 44
+      },
+      {
+        "id": "2-10",
+        "category": "complete_failure",
+        "rules_hit": [],
+        "n_cards": 0,
+        "n_pile1": 0,
+        "switches": null
+      },
+      {
+        "id": "2-11",
+        "category": "excluded",
+        "rules_hit": [
+          "d"
+        ],
+        "n_cards": 54,
+        "n_pile1": 27,
+        "switches": 39
+      },
+      {
+        "id": "2-12",
+        "category": "end_of_life_note",
+        "rules_hit": [],
+        "n_cards": 0,
+        "n_pile1": 0,
+        "switches": null
+      }
+    ],
+    "matches_reported_37_55": true,
+    "matches_reported_14_of_20": true
+  },
+  "quotable_sentences": {
+    "bench": "In our bench test of one ZONJIE two-pile automatic shuffler, 20 of 35 logged attempts (one log entry stands for more than 10 consecutive feed failures) produced a complete 54-card output that passed the exclusion rules; these decks averaged 37.55 switches between the two input piles, against 27 expected for a uniform shuffle, and 14 of the 20 fell outside the 18 to 36 range that a uniform shuffle stays within 99.15% of the time.",
+    "baseline": "For a 54-card deck that starts as two piles of 27, the exact number of switches between piles in a uniformly random order has mean 27.00 and standard deviation 3.64, and its central 99% range is 18 to 36 switches; the probability of falling outside that range is 0.85%.",
+    "rule1": "In 100,000 simulated 54-card decks loaded as 27 red cards followed by 27 black cards and dealt by the slot-draw rule, in which each card comes from a full slot chosen with equal probability, the number of colour switches averaged 26.99 (standard deviation 3.62), and 0.84% of decks fell outside the 18 to 36 range, compared with 0.85% expected for a perfectly uniform shuffle.",
+    "consistency": "The slot-draw results showed no detectable difference from 100,000 decks shuffled with Python's standard random.shuffle (chi-square test of homogeneity, chi-square = 29.7 on 28 degrees of freedom, p = 0.377; two-sample Kolmogorov-Smirnov p = 0.51).",
+    "small_deck": "With a 4-card deck, 240,000 simulated deals by the slot-draw rule produced each of the 24 possible orders between 9,799 and 10,195 times against 10,000 expected, consistent with every order being equally likely (chi-square = 17.3 on 23 degrees of freedom, p = 0.796).",
+    "broken_rule": "When a jam was instead handled by drawing a different slot, with half of the slots jamming on 30% of attempts, 1.26% of 100,000 simulated decks fell outside the 18 to 36 range against 0.85% for a uniform shuffle, and the mean fell to 26.23 switches (goodness of fit to the uniform distribution p < 0.0001); with same-slot retry under the same jam rates the figures were 0.85% and 27.00 (p = 0.172), in line with a uniform shuffle.",
+    "broken_rule_hidden": "When the jam-prone slots were spread evenly through the drum instead of grouped together, the colour-switch count showed no clear bias (0.85% outside the range, mean 27.02, goodness of fit p = 0.253), but the 4-card permutation test still caught the switching rule (chi-square = 39765 on 23 degrees of freedom, p < 0.0001), so the colour count alone cannot certify a dealing rule."
+  },
+  "runtime_seconds": 8.8
+}
