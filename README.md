@@ -192,3 +192,11 @@ This section was appended after publication. Nothing above it was changed, and n
 Sources: `zonjie_bench_test/zonjie_notes_en.csv` and the two raw CSV files; the figures can be recomputed from them with the switch definition in Part A.
 
 Licence, replacing the note near the top of this file: data, notes and text are released under CC BY 4.0; the Python scripts are released under the MIT License. See `LICENSE`.
+
+## Addendum 5 (28 November 2026): two clarifications
+
+This section was appended after publication. Nothing above it was changed.
+
+18. The two feed wheels that Part A calls "rollers" are the parts the product listing calls "gears" ("innovative gears on each side to smoothly and accurately feed the playing cards into the tray") and the bench-test notes call "feed gears".
+
+19. On 28 November 2026 the live Amazon UK listing (https://www.amazon.co.uk/dp/B08FR39RKM) still showed "RRP: £14.99", with a Black Friday deal price of £12.09 and 2,304 ratings, and recorded our purchase of the unit on 1 November 2026.
