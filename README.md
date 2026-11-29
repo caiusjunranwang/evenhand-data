@@ -200,3 +200,9 @@ This section was appended after publication. Nothing above it was changed.
 18. The two feed wheels that Part A calls "rollers" are the parts the product listing calls "gears" ("innovative gears on each side to smoothly and accurately feed the playing cards into the tray") and the bench-test notes call "feed gears".
 
 19. On 28 November 2026 the live Amazon UK listing (https://www.amazon.co.uk/dp/B08FR39RKM) still showed "RRP: £14.99", with a Black Friday deal price of £12.09 and 2,304 ratings, and recorded our purchase of the unit on 1 November 2026.
+
+## Addendum 6 (29 November 2026): the printed scale model
+
+This section was appended after publication. Nothing above it was changed.
+
+20. We have 3D-printed a scale model of the Evenhand machine at 0.57 of full size, in two halves; one shows the hopper, the 54-slot drum and the parts in the base. It is a display piece with no moving parts. Photograph: `scale_model/mini_model.jpg`.
